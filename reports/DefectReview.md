@@ -1,0 +1,18 @@
+# Defect review
+
+This review links the observations recorded for build `0.0.1` to proposed triage decisions. Defect IDs and historical ratings come from the [original Markdown report](https://github.com/patryk-czarnecki/Project1-Manual-Testing/blob/b1e44ac956f6adbd09ac1e8b980221faa5be9a1c/reports/TestReport.md). The [TestLink execution export](./TestLink-raport.pdf) links the cases to the Jira IDs. The original report listed all eight defects as **Open**. The repository has no later retest result or Jira status update.
+
+Severity describes the impact on the user or business if the defect occurs. Priority describes the order of work for the next candidate build. The proposed severity scale uses **Critical** for a blocked core flow or severe data impact, **Major** for a significant functional or data issue, and **Minor** for limited impact. Priority uses **High**, **Medium** and **Low**.
+
+| Defect and case | Recorded behavior | Historical severity / priority | Proposed severity / priority and business impact |
+| --- | --- | --- | --- |
+| EAT-1 · EC-4 | Submitting a registered email created a new account with a modified address. Expected duplicate-email rejection. | Critical / High | **Major / High.** Unexpected account creation may create duplicate customer records or an unusable address. There is no evidence about the impact on existing accounts. |
+| EAT-2 · EC-10 | Some catalog images were missing or broken. | Major / Medium | **Minor / Medium.** Missing images make products harder to evaluate. Raise severity if affected products cannot be identified or chosen without images. |
+| EAT-3 · EC-11 | Product details showed Lorem Ipsum. | Critical / High (grouped) | **Minor / Medium.** Placeholder content reduces confidence and leaves shoppers with less product information. |
+| EAT-4 · EC-11 | The quantity field allowed negative input. | Critical / High (grouped) | **Major / High if an invalid quantity reaches the cart.** A negative quantity could corrupt cart totals. The observation establishes the field behavior. Retest submission and check stored cart state to confirm impact. |
+| EAT-5 · EC-11 | The quantity field appeared limited to two digits. | Critical / High (grouped) | **Unclassified pending the quantity rule / Low for clarification.** A two-digit cap could be valid. If orders of 100 or more are allowed, check whether the cap prevents a valid order or silently changes the quantity. |
+| EAT-6 · EC-12 | The Shoes category displayed unrelated products. | Major / High | **Major / High.** Incorrect categories make products harder to find and may send shoppers to the wrong items. Verify against known category membership. |
+| EAT-7 · EC-14 | Selecting Add to Cart did not add the product. | High / Critical | **Major / High for the observed failure.** This blocks the purchase path for the affected item. Confirm the scope across seeded products and sessions. Escalate to Critical if the core add-to-cart flow is consistently blocked. |
+| EAT-8 · EC-17 | Selecting Remove left the product in the cart. | Major / High | **Major / High.** A shopper may be unable to correct the basket or its total before checkout. Confirm the item stays removed after reload and other items are preserved. |
+
+Start the proposed retest with **EAT-7** and **EAT-8**, then revisit duplicate registration and the quantity rules. The recorded add failure also blocked steps in **EC-15** and **EC-18**. Their dependency on the add-to-cart flow is inferred from the step outcomes. The export does not attach an EAT ID to either blocked case. See the [case-by-case results and retest status](./TestReport.md#historical-results).
