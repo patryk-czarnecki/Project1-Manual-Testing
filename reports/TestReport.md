@@ -16,7 +16,7 @@ The tests were conducted to ensure that all critical functionalities work as exp
 ## Test Execution Details
 
 ### Test Plan Report Summary
-Based on the [Test Plan Report](./reports/TestLink-raport.pdf):
+Based on the [Test Plan Report](./TestLink-raport.pdf):
 
 1. **Registration**
    - EC-1: User Registration with Valid Data - Passed
@@ -45,7 +45,7 @@ Based on the [Test Plan Report](./reports/TestLink-raport.pdf):
    - EC-18: Update Product Quantity in Cart - Blocked
 
 ### Test Result Matrix Summary
-Based on the [Test Result Matrix](./reports/TestLink-Matrix.pdf):
+Based on the [Test Result Matrix](./TestLink-Matrix.pdf):
 
 - **Registration**
   - All test cases in this suite have been executed, with one failure.
