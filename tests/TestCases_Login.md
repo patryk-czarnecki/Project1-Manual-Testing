@@ -1,66 +1,13 @@
-# Test Cases for User Login
+# Login
 
-## Test Case 1: User Login with Valid Data
-- **Title**: User Login with Valid Data
-- **Summary**: Verify that a registered user can log in successfully with valid credentials.
-- **Steps**:
-  1. **Step**: Open the [login page](https://skleptest.pl/my-account/).
-     - **Expected Result**: The login page is displayed.
-  2. **Step**: Enter a valid email address.
-     - **Expected Result**: The email address is entered correctly.
-  3. **Step**: Enter a valid password.
-     - **Expected Result**: The password is entered correctly.
-  4. **Step**: Click the "Login" button.
-     - **Expected Result**: The user is successfully logged in and redirected to the my account.
+These proposed cases use the original TestLink IDs. They have not been run. See the [build 0.0.1 results](../reports/TestReport.md#historical-results) for the recorded outcomes.
 
-## Test Case 2: User Login with Invalid Password
-- **Title**: User Login with Invalid Password
-- **Summary**: Verify that a registered user cannot log in with an invalid password.
-- **Steps**:
-  1. **Step**: Open the [login page](https://skleptest.pl/my-account/).
-     - **Expected Result**: The login page is displayed.
-  2. **Step**: Enter a valid email address.
-     - **Expected Result**: The email address is entered correctly.
-  3. **Step**: Enter an invalid password.
-     - **Expected Result**: The password is entered correctly.
-  4. **Step**: Click the "Login" button.
-     - **Expected Result**: The user receives an error message indicating that the password is incorrect.
+Start each case with a signed-out browser session. Preload `qa-existing@example.test` as an active account with a known test password, and confirm `qa-unknown@example.test` is absent. Use the approved validation behavior for the controlled environment.
 
-## Test Case 3: User Login with Invalid Email
-- **Title**: User Login with Invalid Email
-- **Summary**: Verify that a user cannot log in with an invalid email address.
-- **Steps**:
-  1. **Step**: Open the [login page](https://skleptest.pl/my-account/).
-     - **Expected Result**: The login page is displayed.
-  2. **Step**: Enter an invalid email address.
-     - **Expected Result**: The email address is entered correctly.
-  3. **Step**: Enter a valid password.
-     - **Expected Result**: The password is entered correctly.
-  4. **Step**: Click the "Login" button.
-     - **Expected Result**: The user receives an error message indicating that the email address is not registered.
-
-## Test Case 4: User Login without Password
-- **Title**: User Login without Password
-- **Summary**: Verify that a user cannot log in without entering a password.
-- **Steps**:
-  1. **Step**: Open the [login page](https://skleptest.pl/my-account/).
-     - **Expected Result**: The login page is displayed.
-  2. **Step**: Enter a valid email address.
-     - **Expected Result**: The email address is entered correctly.
-  3. **Step**: Leave the password field empty.
-     - **Expected Result**: The password field is empty.
-  4. **Step**: Click the "Login" button.
-     - **Expected Result**: The user receives an error message indicating that the password field is required.
-
-## Test Case 5: User Login without Email
-- **Title**: User Login without Email
-- **Summary**: Verify that a user cannot log in without entering an email address.
-- **Steps**:
-  1. **Step**: Open the [login page](https://skleptest.pl/my-account/).
-     - **Expected Result**: The login page is displayed.
-  2. **Step**: Leave the email field empty.
-     - **Expected Result**: The email field is empty.
-  3. **Step**: Enter a valid password.
-     - **Expected Result**: The password is entered correctly.
-  4. **Step**: Click the "Login" button.
-     - **Expected Result**: The user receives an error message indicating that the email field is required.
+| Case | Action on the login form | Expected result |
+| --- | --- | --- |
+| EC-5 | Submit the seeded address and its correct password. | My Account shows the seeded user and the sign-out control. The account page remains accessible after reload. |
+| EC-6 | Submit the seeded address with a different password from the fixture. | A login error appears. My Account remains inaccessible as an authenticated user. |
+| EC-7 | Submit `qa-unknown@example.test` and the seeded account's password. | Login is rejected. No session is created. This case uses a well-formed address absent from the account list. |
+| EC-8 | Submit the seeded address with the password field empty. | A password-required validation message appears. No session is created. |
+| EC-9 | Submit an empty email field and the seeded account's password. | An email-required validation message appears. No session is created. |

@@ -1,62 +1,13 @@
-# Test Cases for Shopping Cart
+# Shopping cart
 
-## Test Case 1: Add Single Product to Cart
-- **Title**: Add Single Product to Cart
-- **Summary**: Verify that a user can add a single product to the shopping cart.
-- **Steps**:
-  1. **Step**: Open the [products page](https://skleptest.pl/).
-     - **Expected Result**: The products page is displayed with a list of products.
-  2. **Step**: Click on a product to view its details.
-     - **Expected Result**: The product details page is displayed.
-  3. **Step**: Click the "Add to Cart" button.
-     - **Expected Result**: The product is added to the cart and the cart icon updates to show the number of items in the cart.
+These proposed cases use the original TestLink IDs. They have not been run. See the [build 0.0.1 results](../reports/TestReport.md#historical-results) for the recorded outcomes.
 
-## Test Case 2: Add Multiple Products to Cart
-- **Title**: Add Multiple Products to Cart
-- **Summary**: Verify that a user can add multiple products to the shopping cart.
-- **Steps**:
-  1. **Step**: Open the [products page](https://skleptest.pl/).
-     - **Expected Result**: The products page is displayed with a list of products.
-  2. **Step**: Click on a product to view its details.
-     - **Expected Result**: The product details page is displayed.
-  3. **Step**: Click the "Add to Cart" button.
-     - **Expected Result**: The product is added to the cart and the cart icon updates to show the number of items in the cart.
-  4. **Step**: Repeat steps 2 and 3 for additional products.
-     - **Expected Result**: Each product is added to the cart and the cart icon updates to reflect the total number of items.
+Use a controlled environment with Trail Shoe at 120.00 PLN and Black Top at 60.00 PLN, enough stock for the scenario, and no discounts. Assert merchandise subtotals before shipping or other checkout charges. Start each case with a fresh session and prepare the stated cart contents independently. Record the case as blocked if setup cannot create the required state.
 
-## Test Case 3: Verify Cart Contents
-- **Title**: Verify Cart Contents
-- **Summary**: Verify that the shopping cart displays the correct items and quantities.
-- **Steps**:
-  1. **Step**: Open the [products page](https://skleptest.pl/).
-     - **Expected Result**: The products page is displayed with a list of products.
-  2. **Step**: Add one or more products to the cart.
-     - **Expected Result**: The products are added to the cart.
-  3. **Step**: Click on the cart icon.
-     - **Expected Result**: The shopping cart page is displayed with the correct items and quantities.
-
-## Test Case 4: Remove Product from Cart
-- **Title**: Remove Product from Cart
-- **Summary**: Verify that a user can remove a product from the shopping cart.
-- **Steps**:
-  1. **Step**: Open the [products page](https://skleptest.pl/).
-     - **Expected Result**: The products page is displayed with a list of products.
-  2. **Step**: Add a product to the cart.
-     - **Expected Result**: The product is added to the cart.
-  3. **Step**: Click on the cart icon to view the cart.
-     - **Expected Result**: The shopping cart page is displayed.
-  4. **Step**: Click the "Remove" button next to the product.
-     - **Expected Result**: The product is removed from the cart and the cart icon updates to reflect the new number of items.
-
-## Test Case 5: Update Product Quantity in Cart
-- **Title**: Update Product Quantity in Cart
-- **Summary**: Verify that a user can update the quantity of a product in the shopping cart.
-- **Steps**:
-  1. **Step**: Open the [products page](https://skleptest.pl/).
-     - **Expected Result**: The products page is displayed with a list of products.
-  2. **Step**: Add a product to the cart.
-     - **Expected Result**: The product is added to the cart.
-  3. **Step**: Click on the cart icon to view the cart.
-     - **Expected Result**: The shopping cart page is displayed.
-  4. **Step**: Change the quantity of the product.
-     - **Expected Result**: The quantity is updated and the total price is recalculated.
+| Case | Starting state and action | Expected result |
+| --- | --- | --- |
+| EC-14 | With an empty cart, add one Trail Shoe from its details page. Open the cart. | A Trail Shoe line is present with quantity 1 and a subtotal of 120.00 PLN. |
+| EC-15 | With an empty cart, add one Trail Shoe and one Black Top. Open the cart. | Two distinct lines show the correct products and quantity 1 each. The merchandise subtotal is 180.00 PLN. |
+| EC-16 | Prepare a cart with one Trail Shoe and two Black Tops. Open it from the catalog. | Trail Shoe shows quantity 1 and 120.00 PLN. Black Top shows quantity 2 and 120.00 PLN. The merchandise subtotal is 240.00 PLN. |
+| EC-17 | Prepare a cart with one Trail Shoe and one Black Top. Remove the Trail Shoe line and reload. | Trail Shoe stays absent after reload. Black Top remains at quantity 1. The merchandise subtotal is 60.00 PLN. |
+| EC-18 | Prepare a cart with one Trail Shoe. Set its quantity to 3, save and reload. | Quantity 3 persists. The unit price remains 120.00 PLN, and both the line and merchandise subtotals are 360.00 PLN. |
